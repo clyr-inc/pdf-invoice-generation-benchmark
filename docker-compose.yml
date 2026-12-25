@@ -1,0 +1,46 @@
+services:
+  chromium-bench:
+    build:
+      context: .
+      dockerfile: Dockerfile.chromium
+    volumes:
+      - .:/work
+    working_dir: /work
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - bench_net
+
+  weasyprint-bench:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    volumes:
+      - .:/work
+    working_dir: /work
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - bench_net
+
+  typst-bench:
+    build:
+      context: .
+      dockerfile: Dockerfile.typst
+    volumes:
+      - .:/work
+    working_dir: /work
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - bench_net
+
+networks:
+  bench_net:
+    internal: true

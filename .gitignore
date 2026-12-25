@@ -1,0 +1,8 @@
+node_modules/
+pydeps/
+out/
+data/
+__pycache__/
+.env
+.env.*
+*.pdf
